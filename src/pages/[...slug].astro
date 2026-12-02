@@ -14,10 +14,23 @@ if (!page) {
 }
 
 const sections = page?.sections || [];
-const title = page?.title || "Page Not Found";
+const title = page
+    ? currentSlug === "home" ? "Official Website" : page.title
+    : "Page Not Found";
+
+const descriptions = new Map([
+    ["home", "The official website of amii. Listen to Ordinary People and sign up for early access, news and behind-the-scenes updates from the group."],
+    ["about", "Meet MO, BASI and NINAH, the three members of amii."],
+    ["contact", "Get in touch with amii through the group's official website."],
+    ["music", "Explore music by amii, including the debut single Ordinary People."],
+    ["stream", "Find where to stream Ordinary People, the debut single from amii."],
+]);
+const description = page ? descriptions.get(currentSlug) : undefined;
+const canonicalPath = currentSlug === "home" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const canonicalUrl = page && Astro.site ? new URL(canonicalPath, Astro.site) : undefined;
 ---
 
-<BaseLayout title={title}>
+<BaseLayout title={title} description={description} canonicalUrl={canonicalUrl}>
     {
         page ? (
             <div class="page-container">
