@@ -146,16 +146,16 @@ const bodyFontStack = toCssFontStack(theme.bodyFont, `"Archivo", sans-serif`);
         }
 
         <!-- Structured Data -->
-        <JSONLD />
+        <JSONLD settings={settings} />
         <Analytics />
     </head>
     <body>
-        <SiteHeader />
+        <SiteHeader settings={settings} />
         <main>
             <slot />
         </main>
         <BackToTopButton />
-        <SiteFooter />
+        <SiteFooter settings={settings} />
     </body>
 </html>
 
