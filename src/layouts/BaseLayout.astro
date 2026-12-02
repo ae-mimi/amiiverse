@@ -11,9 +11,10 @@ import { getActiveTheme } from "../lib/theme";
 interface Props {
     title: string;
     description?: string;
+    canonicalUrl?: URL;
 }
 
-const { title, description = "Welcome to amii." } = Astro.props;
+const { title, description = "Welcome to amii.", canonicalUrl } = Astro.props;
 
 const settings = await fetchGlobalSettings();
 const theme = await getActiveTheme();
@@ -65,6 +66,7 @@ const bodyFontStack = toCssFontStack(theme.bodyFont, `"Archivo", sans-serif`);
     <head>
         <meta charset="UTF-8" />
         <meta name="description" content={description} />
+        {canonicalUrl && <link rel="canonical" href={canonicalUrl.href} />}
         <meta name="viewport" content="width=device-width" />
 
         <!-- Dynamic Favicons (SSR Failure/Default) -->
