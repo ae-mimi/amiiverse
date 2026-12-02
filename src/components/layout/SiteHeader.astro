@@ -4,9 +4,13 @@ import HeaderBrand from "../navigation/HeaderBrand.astro";
 import HeaderSocials from "../navigation/HeaderSocials.astro";
 import MobileMenuOverlay from "../navigation/MobileMenuOverlay.astro";
 import Navigation from "../navigation/Navigation.astro";
-import { fetchGlobalSettings } from "../../lib/siteSettings";
+import { fetchGlobalSettings, type SiteSettings } from "../../lib/siteSettings";
 
-const settings = await fetchGlobalSettings();
+interface Props {
+    settings?: SiteSettings;
+}
+
+const settings = Astro.props.settings ?? await fetchGlobalSettings();
 
 const links = (settings.navigationItems || [])
     .filter((item) => item.showInHeader)

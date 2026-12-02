@@ -1,8 +1,12 @@
 ---
 import { Icon } from "astro-icon/components";
-import { fetchGlobalSettings } from "../../lib/siteSettings";
+import { fetchGlobalSettings, type SiteSettings } from "../../lib/siteSettings";
 
-const settings = await fetchGlobalSettings();
+interface Props {
+    settings?: SiteSettings;
+}
+
+const settings = Astro.props.settings ?? await fetchGlobalSettings();
 const { businessName, contactEmail, copyright } = settings.footer;
 
 // Process footer links from unified navigationItems

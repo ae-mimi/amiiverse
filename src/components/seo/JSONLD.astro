@@ -1,7 +1,11 @@
 ---
-import { fetchGlobalSettings } from "../../lib/siteSettings";
+import { fetchGlobalSettings, type SiteSettings } from "../../lib/siteSettings";
 
-const settings = await fetchGlobalSettings();
+interface Props {
+    settings?: SiteSettings;
+}
+
+const settings = Astro.props.settings ?? await fetchGlobalSettings();
 const siteUrl = Astro.site ? Astro.site.toString() : "https://weareamii.com";
 
 // Structured Data for "MusicGroup" (Perfect for amii)
